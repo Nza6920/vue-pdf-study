@@ -5,7 +5,7 @@
     </div>
 </template>
 <script>
-    import pdfJS from 'pdfjs-dist'
+    import { getDocument } from 'pdfjs-dist/webpack.mjs'
 
     // 引入pdf.js的字体
     const CMAP_URL = '../assets/cmaps';
@@ -56,8 +56,8 @@
                     return;
                 }
                 _this.loadFinished = false
-                let loadingTask = pdfJS.getDocument({
-                    data: _this.data, // PDF base64编码
+                let loadingTask = getDocument({
+                    data: Uint8Array.from(_this.data, char => char.charCodeAt(0)),
                     cMapUrl: CMAP_URL,
                     cMapPacked: true
                 })
